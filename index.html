@@ -4,462 +4,313 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ARJO X OB Motorcycle Parts & Services</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --accent: #facc15;
-  --accent2: #f97316;
-  --bg: #0a0a0a;
-  --surface: #111111;
-  --surface2: #1a1a1a;
-  --border: rgba(255,255,255,0.07);
-  --text: #e8e8e8;
-  --muted: #777;
-  --header-h: 68px;
+  --accent:#facc15;--accent2:#f97316;--accent-dim:rgba(250,204,21,0.12);
+  --bg:#0a0a0a;--surface:#111;--surface2:#1a1a1a;--surface3:#222;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --text:#e8e8e8;--muted:#666;--muted2:#999;
+  --success:#22c55e;--danger:#ef4444;--warning:#f59e0b;--info:#3b82f6;
+  --header-h:68px;--sidebar-w:240px;
 }
-[data-theme="light"] {
-  --bg: #f4f1eb;
-  --surface: #ffffff;
-  --surface2: #ece9e1;
-  --border: rgba(0,0,0,0.1);
-  --text: #1a1a1a;
-  --muted: #666;
+[data-theme="light"]{
+  --bg:#f0ede6;--surface:#fff;--surface2:#f7f4ee;--surface3:#ece9e1;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
+  --text:#1a1a1a;--muted:#777;--muted2:#555;
 }
-
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{
-  font-family:'Barlow',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  transition:background .3s,color .3s;
-  overflow-x:hidden;
-}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px;}
 
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar{width:4px;}
-::-webkit-scrollbar-track{background:var(--bg);}
-::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px;}
-
-/* ── HEADER ── */
-header{
-  position:fixed;width:100%;top:0;z-index:900;
-  height:var(--header-h);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 48px;
-  background:rgba(10,10,10,0.8);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-  transition:background .3s;
-}
-[data-theme="light"] header{background:rgba(244,241,235,0.85);}
-.logo{
-  font-family:'Barlow Condensed',sans-serif;
-  font-weight:900;font-size:22px;
-  color:var(--accent);letter-spacing:2px;
-  display:flex;align-items:center;gap:10px;
-}
+/* HEADER */
+header{position:fixed;width:100%;top:0;z-index:900;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(10,10,10,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:background .3s;}
+[data-theme="light"] header{background:rgba(240,237,230,0.88);}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;color:var(--accent);letter-spacing:2px;display:flex;align-items:center;gap:10px;cursor:pointer;}
 .logo-dot{width:8px;height:8px;background:var(--accent2);border-radius:50%;animation:pulse 2s infinite;}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
-
-nav{display:flex;align-items:center;gap:6px;}
-.nav-link{
-  padding:7px 14px;border-radius:6px;
-  color:var(--text);text-decoration:none;font-size:14px;font-weight:500;
-  transition:all .2s;cursor:pointer;border:none;background:transparent;
-}
-.nav-link:hover{color:var(--accent);background:rgba(250,204,21,0.08);}
-.nav-cta{
-  background:var(--accent);color:#000;
-  padding:7px 18px;border-radius:6px;
-  font-size:13px;font-weight:700;letter-spacing:.5px;
-  cursor:pointer;border:none;transition:all .2s;
-}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.5);}}
+nav{display:flex;align-items:center;gap:4px;}
+.nav-link{padding:7px 13px;border-radius:6px;color:var(--text);text-decoration:none;font-size:14px;font-weight:500;transition:all .2s;cursor:pointer;border:none;background:transparent;font-family:'Barlow',sans-serif;}
+.nav-link:hover{color:var(--accent);background:var(--accent-dim);}
+.nav-cta{background:var(--accent);color:#000;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:700;letter-spacing:.5px;cursor:pointer;border:none;transition:all .2s;font-family:'Barlow',sans-serif;}
 .nav-cta:hover{background:var(--accent2);transform:translateY(-1px);}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
 .hamburger span{display:block;width:22px;height:2px;background:var(--text);transition:.3s;border-radius:2px;}
+.cart-btn-wrap{position:relative;display:inline-flex;}
+.cart-badge{position:absolute;top:-6px;right:-6px;width:18px;height:18px;background:var(--accent2);border-radius:50%;font-size:10px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;}
 
-/* ── HERO ── */
-.hero{
-  min-height:100vh;display:flex;flex-direction:column;
-  justify-content:center;align-items:flex-start;
-  padding:calc(var(--header-h) + 40px) 48px 80px;
-  position:relative;overflow:hidden;
-}
-.hero-bg{
-  position:absolute;inset:0;
-  background:linear-gradient(rgba(0,0,0,0.72),rgba(0,0,0,0.72)),
-    url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1920&q=80') center/cover;
-  z-index:0;
-}
-[data-theme="light"] .hero-bg{
-  background:linear-gradient(rgba(255,255,255,0.78),rgba(255,255,255,0.78)),
-    url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1920&q=80') center/cover;
-}
-.hero-bg::after{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 60% at 80% 50%, rgba(250,204,21,0.08) 0%, transparent 70%);
-}
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:calc(var(--header-h)+60px) 48px 80px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1920&q=80') center/cover;z-index:0;}
+[data-theme="light"] .hero-bg{background:linear-gradient(rgba(240,237,230,0.82),rgba(240,237,230,0.82)),url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1920&q=80') center/cover;}
+.hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 80% 50%,rgba(250,204,21,0.07) 0%,transparent 70%);}
 .hero-content{position:relative;z-index:1;max-width:680px;}
-.hero-tag{
-  display:inline-flex;align-items:center;gap:8px;
-  background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.3);
-  color:var(--accent);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
-  padding:6px 14px;border-radius:20px;margin-bottom:24px;
-  animation:fadeUp .6s ease both;
-}
-.hero h1{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:clamp(52px,8vw,96px);
-  font-weight:900;line-height:.95;
-  text-transform:uppercase;letter-spacing:-1px;
-  animation:fadeUp .6s .1s ease both;
-}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.3);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:24px;animation:fadeUp .6s ease both;}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(52px,8vw,96px);font-weight:900;line-height:.95;text-transform:uppercase;letter-spacing:-1px;animation:fadeUp .6s .1s ease both;}
 .hero h1 em{color:var(--accent);font-style:normal;}
-.hero-sub{
-  font-size:18px;font-weight:300;color:var(--muted);
-  margin:20px 0 36px;line-height:1.6;
-  animation:fadeUp .6s .2s ease both;
-}
+.hero-sub{font-size:17px;font-weight:300;color:var(--muted2);margin:20px 0 36px;line-height:1.6;animation:fadeUp .6s .2s ease both;}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .6s .3s ease both;}
-.btn-primary{
-  background:var(--accent);color:#000;
-  padding:14px 32px;border-radius:8px;
-  font-weight:700;font-size:15px;letter-spacing:.3px;
-  cursor:pointer;border:none;transition:all .2s;text-decoration:none;display:inline-block;
-}
-.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(249,115,22,0.35);}
-.btn-ghost{
-  background:transparent;color:var(--text);
-  padding:14px 32px;border-radius:8px;
-  font-weight:600;font-size:15px;
-  cursor:pointer;border:1px solid var(--border);transition:all .2s;text-decoration:none;display:inline-block;
-}
+.btn-primary{background:var(--accent);color:#000;padding:13px 30px;border-radius:8px;font-weight:700;font-size:14px;letter-spacing:.3px;cursor:pointer;border:none;transition:all .2s;text-decoration:none;display:inline-block;font-family:'Barlow',sans-serif;}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(249,115,22,.35);}
+.btn-ghost{background:transparent;color:var(--text);padding:13px 30px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--border2);transition:all .2s;text-decoration:none;display:inline-block;font-family:'Barlow',sans-serif;}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
-.hero-stats{
-  position:relative;z-index:1;
-  display:flex;gap:48px;margin-top:64px;
-  animation:fadeUp .6s .4s ease both;
-}
-.stat-item{}
+.hero-stats{position:relative;z-index:1;display:flex;gap:48px;margin-top:64px;animation:fadeUp .6s .4s ease both;}
 .stat-num{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--accent);}
-.stat-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
-
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
 
-/* ── SECTION BASE ── */
-section{padding:100px 48px;}
-.section-tag{
-  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
-  color:var(--accent);margin-bottom:12px;
-}
-.section-title{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:clamp(36px,5vw,56px);font-weight:900;text-transform:uppercase;
-  line-height:1;margin-bottom:16px;
-}
-.section-sub{font-size:16px;color:var(--muted);max-width:480px;line-height:1.6;}
+/* SECTIONS */
+section{padding:96px 48px;}
+.section-tag{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(34px,5vw,54px);font-weight:900;text-transform:uppercase;line-height:1;margin-bottom:14px;}
+.section-sub{font-size:15px;color:var(--muted2);max-width:480px;line-height:1.6;}
 
-/* ── SERVICES ── */
+/* SERVICES */
 #services{background:var(--surface);}
-.services-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:2px;margin-top:60px;border:2px solid var(--border);border-radius:12px;overflow:hidden;
-}
-.service-card{
-  background:var(--bg);padding:36px 28px;
-  transition:all .25s;cursor:pointer;position:relative;overflow:hidden;
-}
-.service-card::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(250,204,21,0.06),transparent);
-  opacity:0;transition:.3s;
-}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px;margin-top:56px;border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.service-card{background:var(--bg);padding:32px 26px;transition:all .25s;cursor:pointer;position:relative;overflow:hidden;}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(250,204,21,0.06),transparent);opacity:0;transition:.3s;}
 .service-card:hover::before{opacity:1;}
 .service-card:hover{background:var(--surface2);}
-.service-card img{
-  width:100%;height:180px;object-fit:cover;border-radius:8px;
-  margin-bottom:20px;transition:.3s;
-}
+.service-card img{width:100%;height:170px;object-fit:cover;border-radius:8px;margin-bottom:18px;transition:.3s;}
 .service-card:hover img{transform:scale(1.03);}
-.service-icon{
-  font-size:28px;margin-bottom:14px;display:block;
-}
-.service-card h3{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:22px;font-weight:700;text-transform:uppercase;
-  margin-bottom:8px;
-}
-.service-card p{font-size:13px;color:var(--muted);line-height:1.6;}
-.service-arrow{
-  display:inline-flex;align-items:center;gap:6px;
-  color:var(--accent);font-size:12px;font-weight:600;
-  margin-top:16px;text-transform:uppercase;letter-spacing:.5px;
-}
+.service-card h3{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;margin-bottom:8px;}
+.service-card p{font-size:13px;color:var(--muted2);line-height:1.6;}
+.service-arrow{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-size:11px;font-weight:700;margin-top:14px;text-transform:uppercase;letter-spacing:.5px;}
 
-/* ── PRODUCTS ── */
+/* PRODUCTS */
 #products{background:var(--bg);}
-.products-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px;flex-wrap:wrap;gap:20px;}
-.products-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;
-}
-.product-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:12px;overflow:hidden;
-  transition:all .25s;cursor:pointer;position:relative;
-}
-.product-card:hover{border-color:rgba(250,204,21,0.3);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.4);}
+.products-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;flex-wrap:wrap;gap:20px;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;}
+.product-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all .25s;cursor:pointer;}
+.product-card:hover{border-color:rgba(250,204,21,.3);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4);}
 .product-img-wrap{position:relative;overflow:hidden;}
-.product-card img{width:100%;height:180px;object-fit:cover;transition:.4s;}
+.product-card img{width:100%;height:170px;object-fit:cover;transition:.4s;}
 .product-card:hover img{transform:scale(1.06);}
-.product-badge{
-  position:absolute;top:10px;left:10px;
-  background:var(--accent);color:#000;
-  font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
-  padding:4px 10px;border-radius:4px;
-}
-.product-info{padding:18px;}
+.product-badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#000;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:4px;}
+.product-info{padding:16px;}
 .product-name{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;}
-.product-price{color:var(--accent);font-weight:700;font-size:18px;margin-top:6px;}
-.product-desc{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5;}
-.product-actions{display:flex;gap:8px;margin-top:14px;}
-.btn-add-cart{
-  flex:1;background:var(--accent);color:#000;
-  border:none;padding:10px;border-radius:6px;
-  font-weight:700;font-size:12px;letter-spacing:.3px;text-transform:uppercase;
-  cursor:pointer;transition:.2s;
-}
+.product-price{color:var(--accent);font-weight:700;font-size:17px;margin-top:4px;}
+.product-desc{font-size:12px;color:var(--muted2);margin-top:4px;line-height:1.5;}
+.product-actions{display:flex;gap:8px;margin-top:12px;}
+.btn-add-cart{flex:1;background:var(--accent);color:#000;border:none;padding:9px;border-radius:6px;font-weight:700;font-size:12px;text-transform:uppercase;cursor:pointer;transition:.2s;font-family:'Barlow',sans-serif;}
 .btn-add-cart:hover{background:var(--accent2);}
-.btn-wishlist{
-  background:var(--surface2);border:1px solid var(--border);
-  color:var(--text);padding:10px 12px;border-radius:6px;
-  cursor:pointer;transition:.2s;font-size:14px;
-}
+.btn-wishlist{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:6px;cursor:pointer;transition:.2s;}
 .btn-wishlist:hover{border-color:var(--accent);color:var(--accent);}
 
-/* ── BOOKING ── */
+/* BOOKING */
 #booking{background:var(--surface);}
-.booking-wrap{
-  display:grid;grid-template-columns:1fr 1fr;gap:60px;
-  align-items:start;margin-top:50px;
-}
-.booking-form{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:36px;}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-.form-group{margin-bottom:16px;}
-.form-group label{display:block;font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
-.form-group input,
-.form-group select,
-.form-group textarea{
-  width:100%;background:var(--bg);border:1px solid var(--border);
-  color:var(--text);padding:12px 14px;border-radius:8px;
-  font-family:'Barlow',sans-serif;font-size:14px;transition:.2s;
-}
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus{
-  outline:none;border-color:var(--accent);
-  box-shadow:0 0 0 3px rgba(250,204,21,0.1);
-}
+.booking-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:48px;}
+.booking-form{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:32px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-group{margin-bottom:14px;}
+.form-group label{display:block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted2);margin-bottom:6px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:11px 14px;border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;transition:.2s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(250,204,21,.1);}
 .form-group select option{background:#1a1a1a;color:#e8e8e8;}
 .form-group textarea{resize:vertical;min-height:80px;}
-.booking-info{}
-.booking-feature{
-  display:flex;align-items:flex-start;gap:16px;
-  padding:20px 0;border-bottom:1px solid var(--border);
-}
+.booking-feature{display:flex;align-items:flex-start;gap:14px;padding:18px 0;border-bottom:1px solid var(--border);}
 .booking-feature:last-child{border-bottom:none;}
-.feature-icon{
-  width:44px;height:44px;background:rgba(250,204,21,0.12);
-  border-radius:10px;display:flex;align-items:center;justify-content:center;
-  font-size:20px;flex-shrink:0;
-}
-.feature-title{font-weight:600;font-size:15px;margin-bottom:4px;}
-.feature-desc{font-size:13px;color:var(--muted);line-height:1.5;}
+.feature-icon{width:42px;height:42px;background:var(--accent-dim);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.feature-title{font-weight:600;font-size:14px;margin-bottom:3px;}
+.feature-desc{font-size:12px;color:var(--muted2);line-height:1.5;}
 
-/* ── CART DRAWER ── */
-.cart-overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,0.6);
-  z-index:1500;opacity:0;pointer-events:none;transition:.3s;
-}
+/* CART */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1500;opacity:0;pointer-events:none;transition:.3s;}
 .cart-overlay.open{opacity:1;pointer-events:all;}
-.cart-drawer{
-  position:fixed;top:0;right:0;height:100%;width:380px;max-width:100%;
-  background:var(--surface);border-left:1px solid var(--border);
-  z-index:1600;transform:translateX(100%);transition:.35s cubic-bezier(.4,0,.2,1);
-  display:flex;flex-direction:column;
-}
+.cart-drawer{position:fixed;top:0;right:0;height:100%;width:380px;max-width:100%;background:var(--surface);border-left:1px solid var(--border);z-index:1600;transform:translateX(100%);transition:.35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;}
 .cart-drawer.open{transform:translateX(0);}
-.cart-header{
-  padding:24px 24px 20px;
-  border-bottom:1px solid var(--border);
-  display:flex;justify-content:space-between;align-items:center;
-}
+.cart-header{padding:22px 22px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
 .cart-header h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;text-transform:uppercase;}
-.cart-close{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;padding:4px;line-height:1;}
-.cart-close:hover{color:var(--text);}
-.cart-items{flex:1;overflow-y:auto;padding:16px 24px;}
-.cart-empty{text-align:center;padding:60px 0;color:var(--muted);}
-.cart-empty span{font-size:40px;display:block;margin-bottom:12px;}
-.cart-item{
-  display:flex;gap:14px;padding:14px 0;
-  border-bottom:1px solid var(--border);
-}
-.cart-item-img{width:60px;height:60px;object-fit:cover;border-radius:8px;flex-shrink:0;}
+.cart-close{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;}
+.cart-items{flex:1;overflow-y:auto;padding:14px 22px;}
+.cart-empty{text-align:center;padding:56px 0;color:var(--muted);}
+.cart-empty span{font-size:38px;display:block;margin-bottom:10px;}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.cart-item-thumb{width:58px;height:58px;background:var(--surface2);border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;}
 .cart-item-info{flex:1;}
-.cart-item-name{font-weight:600;font-size:14px;}
-.cart-item-price{color:var(--accent);font-weight:700;font-size:14px;margin-top:2px;}
-.cart-item-qty{
-  display:flex;align-items:center;gap:8px;margin-top:8px;
-}
-.qty-btn{
-  width:24px;height:24px;background:var(--surface2);border:1px solid var(--border);
-  color:var(--text);border-radius:4px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;
-}
+.cart-item-name{font-weight:600;font-size:13px;}
+.cart-item-price{color:var(--accent);font-weight:700;font-size:13px;margin-top:2px;}
+.cart-item-qty{display:flex;align-items:center;gap:8px;margin-top:7px;}
+.qty-btn{width:24px;height:24px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:4px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;}
 .qty-btn:hover{border-color:var(--accent);color:var(--accent);}
 .qty-val{font-size:13px;font-weight:600;min-width:16px;text-align:center;}
-.cart-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:2px;}
-.cart-remove:hover{color:#ef4444;}
-.cart-footer{padding:20px 24px;border-top:1px solid var(--border);}
-.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
-.cart-total-label{font-size:14px;color:var(--muted);}
+.cart-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;}
+.cart-remove:hover{color:var(--danger);}
+.cart-footer{padding:18px 22px;border-top:1px solid var(--border);}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.cart-total-label{font-size:13px;color:var(--muted);}
 .cart-total-val{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:var(--accent);}
-.cart-badge{
-  position:absolute;top:-6px;right:-6px;
-  width:18px;height:18px;background:var(--accent2);
-  border-radius:50%;font-size:10px;font-weight:700;color:#fff;
-  display:flex;align-items:center;justify-content:center;
-}
-.cart-btn-wrap{position:relative;display:inline-flex;}
 
-/* ── TOAST ── */
-.toast{
-  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);
-  background:var(--surface2);border:1px solid var(--accent);color:var(--text);
-  padding:12px 22px;border-radius:8px;font-size:14px;font-weight:500;
-  z-index:3000;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;
-}
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface2);border:1px solid var(--accent);color:var(--text);padding:11px 22px;border-radius:8px;font-size:13px;font-weight:500;z-index:9999;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
-/* ── MODAL ── */
-.modal-overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,0.75);
-  z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;
-}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;}
 .modal-overlay.open{display:flex;}
-.modal-box{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:20px;width:100%;max-width:420px;
-  padding:40px;position:relative;
-  animation:popIn .25s ease;
-}
+.modal-box{background:var(--surface);border:1px solid var(--border2);border-radius:20px;width:100%;max-width:420px;padding:38px;position:relative;animation:popIn .25s ease;margin:auto;}
 @keyframes popIn{from{opacity:0;transform:scale(.94);}to{opacity:1;transform:scale(1);}}
-.modal-close{
-  position:absolute;top:16px;right:16px;
-  background:var(--surface2);border:none;color:var(--muted);
-  width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;transition:.2s;
-}
-.modal-close:hover{color:var(--text);background:var(--border);}
-.modal-logo{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:var(--accent);margin-bottom:6px;letter-spacing:1px;}
-.modal-subtitle{font-size:13px;color:var(--muted);margin-bottom:24px;}
-.role-tabs{display:flex;gap:6px;margin-bottom:20px;background:var(--bg);padding:4px;border-radius:8px;}
-.role-tab{
-  flex:1;padding:8px;border:none;background:transparent;
-  color:var(--muted);font-size:13px;font-weight:600;border-radius:6px;cursor:pointer;transition:.2s;
-}
+.modal-close{position:absolute;top:14px;right:14px;background:var(--surface2);border:none;color:var(--muted);width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.modal-close:hover{color:var(--text);}
+.modal-logo{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--accent);margin-bottom:4px;letter-spacing:1px;}
+.modal-subtitle{font-size:13px;color:var(--muted2);margin-bottom:22px;}
+.role-tabs{display:flex;gap:5px;margin-bottom:18px;background:var(--bg);padding:4px;border-radius:8px;}
+.role-tab{flex:1;padding:8px;border:none;background:transparent;color:var(--muted);font-size:13px;font-weight:600;border-radius:6px;cursor:pointer;transition:.2s;font-family:'Barlow',sans-serif;}
 .role-tab.active{background:var(--accent);color:#000;}
-.input-field{
-  width:100%;background:var(--bg);border:1px solid var(--border);
-  color:var(--text);padding:13px 16px;border-radius:8px;
-  font-family:'Barlow',sans-serif;font-size:14px;
-  transition:.2s;margin-bottom:12px;
-}
-.input-field:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(250,204,21,0.1);}
-.privacy-note{
-  background:rgba(250,204,21,0.07);border-left:3px solid var(--accent);
-  padding:10px 12px;font-size:12px;color:var(--muted);border-radius:0 6px 6px 0;
-  margin-bottom:18px;
-}
-.btn-submit{
-  width:100%;background:var(--accent);color:#000;
-  border:none;padding:14px;border-radius:8px;
-  font-weight:700;font-size:14px;letter-spacing:.3px;text-transform:uppercase;
-  cursor:pointer;transition:.2s;margin-bottom:10px;
-}
+.input-field{width:100%;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:12px 15px;border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;transition:.2s;margin-bottom:11px;display:block;}
+.input-field:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(250,204,21,.1);}
+.privacy-note{background:rgba(250,204,21,.07);border-left:3px solid var(--accent);padding:9px 12px;font-size:12px;color:var(--muted2);border-radius:0 6px 6px 0;margin-bottom:16px;}
+.btn-submit{width:100%;background:var(--accent);color:#000;border:none;padding:13px;border-radius:8px;font-weight:700;font-size:14px;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;transition:.2s;margin-bottom:9px;font-family:'Barlow',sans-serif;}
 .btn-submit:hover{background:var(--accent2);}
-.btn-cancel{
-  width:100%;background:transparent;color:var(--muted);
-  border:none;padding:10px;cursor:pointer;font-size:13px;transition:.2s;
-}
-.btn-cancel:hover{color:var(--text);}
-.login-err{color:#ef4444;font-size:12px;text-align:center;margin-top:6px;min-height:16px;}
+.btn-cancel{width:100%;background:transparent;color:var(--muted);border:none;padding:9px;cursor:pointer;font-size:13px;transition:.2s;font-family:'Barlow',sans-serif;}
+.login-err{color:var(--danger);font-size:12px;text-align:center;margin-top:5px;min-height:16px;}
 
-/* ── DASHBOARD MODAL ── */
-.dash-box{max-width:480px;}
-.dash-role-badge{
-  display:inline-block;background:rgba(250,204,21,0.15);
-  color:var(--accent);font-size:11px;font-weight:700;
-  letter-spacing:1px;text-transform:uppercase;
-  padding:4px 12px;border-radius:20px;margin-bottom:20px;
-}
-.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
-.dash-btn{
-  background:var(--surface2);border:1px solid var(--border);
-  color:var(--text);padding:16px;border-radius:10px;
-  font-size:13px;font-weight:600;cursor:pointer;transition:.2s;text-align:left;
-}
-.dash-btn:hover{border-color:var(--accent);color:var(--accent);}
-.dash-btn span{display:block;font-size:20px;margin-bottom:8px;}
-.dash-btn-logout{
-  width:100%;background:transparent;border:1px solid var(--border);
-  color:var(--muted);padding:12px;border-radius:8px;
-  font-size:13px;font-weight:600;cursor:pointer;transition:.2s;margin-top:6px;
-}
-.dash-btn-logout:hover{border-color:#ef4444;color:#ef4444;}
-
-/* ── FOOTER ── */
-footer{
-  background:#000;border-top:1px solid var(--border);
-  padding:48px;
-}
-.footer-inner{
-  display:flex;justify-content:space-between;align-items:flex-start;
-  flex-wrap:wrap;gap:32px;
-}
-.footer-brand .logo{margin-bottom:10px;}
-.footer-brand p{font-size:13px;color:var(--muted);max-width:260px;line-height:1.6;}
-.footer-links h4{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
-.footer-links a{display:block;color:var(--muted);text-decoration:none;font-size:13px;margin-bottom:8px;transition:.2s;}
+/* FOOTER */
+footer{background:#000;border-top:1px solid var(--border);padding:48px;}
+.footer-inner{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;}
+.footer-brand p{font-size:13px;color:var(--muted);max-width:240px;line-height:1.6;margin-top:8px;}
+.footer-links h4{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.footer-links a{display:block;color:var(--muted);text-decoration:none;font-size:13px;margin-bottom:7px;transition:.2s;}
 .footer-links a:hover{color:var(--accent);}
-.footer-bottom{
-  margin-top:36px;padding-top:24px;border-top:1px solid var(--border);
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
-}
+.footer-bottom{margin-top:32px;padding-top:22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
 .footer-bottom p{font-size:12px;color:var(--muted);}
 
-/* ── MOBILE NAV ── */
-.mobile-nav{
-  display:none;flex-direction:column;
-  position:fixed;top:var(--header-h);left:0;right:0;
-  background:var(--surface);border-bottom:1px solid var(--border);
-  padding:16px 24px;z-index:850;gap:4px;
-}
+/* MOBILE NAV */
+.mobile-nav{display:none;flex-direction:column;position:fixed;top:var(--header-h);left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);padding:14px 22px;z-index:850;gap:2px;}
 .mobile-nav.open{display:flex;}
-.mobile-nav .nav-link{display:block;padding:12px 14px;font-size:15px;}
+.mobile-nav .nav-link{display:block;padding:11px 14px;font-size:15px;}
 
-/* ── RESPONSIVE ── */
+/* ─── DASHBOARD ─── */
+.dash-overlay{position:fixed;inset:0;background:var(--bg);z-index:3000;display:none;flex-direction:column;overflow:hidden;}
+.dash-overlay.open{display:flex;}
+.dash-sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:3100;transition:.3s;}
+.dash-sidebar-header{padding:22px 20px;border-bottom:1px solid var(--border);}
+.dash-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:20px;color:var(--accent);letter-spacing:1px;}
+.dash-role-chip{display:inline-block;background:var(--accent-dim);color:var(--accent);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-top:6px;}
+.dash-nav{flex:1;padding:12px 10px;overflow-y:auto;}
+.dash-nav-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;cursor:pointer;transition:.2s;font-size:14px;font-weight:500;color:var(--muted2);border:none;background:transparent;width:100%;text-align:left;font-family:'Barlow',sans-serif;}
+.dash-nav-item:hover{background:var(--surface2);color:var(--text);}
+.dash-nav-item.active{background:var(--accent-dim);color:var(--accent);}
+.dash-nav-item .nav-icon{font-size:17px;width:22px;text-align:center;flex-shrink:0;}
+.dash-sidebar-footer{padding:14px 10px;border-top:1px solid var(--border);}
+.dash-logout-btn{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;transition:.2s;font-size:14px;font-weight:500;color:var(--muted2);border:none;background:transparent;width:100%;font-family:'Barlow',sans-serif;}
+.dash-logout-btn:hover{background:rgba(239,68,68,.1);color:var(--danger);}
+.dash-main{margin-left:var(--sidebar-w);flex:1;overflow-y:auto;display:flex;flex-direction:column;}
+.dash-topbar{padding:0 32px;height:64px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--surface);flex-shrink:0;}
+.dash-page-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;}
+.dash-user-chip{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--surface2);border-radius:8px;font-size:13px;font-weight:500;}
+.dash-user-avatar{width:28px;height:28px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#000;}
+.dash-content{padding:28px 32px;flex:1;}
+.dash-section-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;margin-bottom:16px;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:28px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative;overflow:hidden;}
+.stat-card-icon{font-size:22px;margin-bottom:10px;}
+.stat-card-val{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;}
+.stat-card.yellow .stat-card-val{color:var(--accent);}
+.stat-card.orange .stat-card-val{color:var(--accent2);}
+.stat-card.green .stat-card-val{color:var(--success);}
+.stat-card.blue .stat-card-val{color:var(--info);}
+.stat-card-label{font-size:12px;color:var(--muted2);margin-top:3px;}
+.stat-card-trend{font-size:11px;margin-top:6px;}
+.trend-up{color:var(--success);}
+.trend-dn{color:var(--danger);}
+
+/* CHARTS */
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.chart-card h4{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;margin-bottom:16px;}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:100px;}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.bar{width:100%;background:linear-gradient(to top,var(--accent),var(--accent2));border-radius:4px 4px 0 0;transition:.6s;}
+.bar-label{font-size:10px;color:var(--muted2);}
+.donut-wrap{display:flex;align-items:center;gap:20px;}
+.donut{position:relative;width:90px;height:90px;flex-shrink:0;}
+.donut svg{transform:rotate(-90deg);}
+.donut circle{fill:none;stroke-width:14;}
+.donut-bg{stroke:var(--surface2);}
+.donut-val{stroke:var(--accent);stroke-dasharray:0 360;stroke-linecap:round;transition:stroke-dasharray .8s ease;}
+.donut-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;color:var(--accent);}
+.donut-legend{flex:1;}
+.legend-item{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--muted2);}
+.legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+/* TABLE */
+.dash-table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px;}
+.dash-table-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.dash-table-header h4{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;}
+.dash-search{background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:8px 12px;border-radius:7px;font-family:'Barlow',sans-serif;font-size:13px;width:200px;}
+.dash-search:focus{outline:none;border-color:var(--accent);}
+table{width:100%;border-collapse:collapse;}
+thead th{padding:11px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted2);background:var(--surface2);border-bottom:1px solid var(--border);}
+tbody td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--surface2);}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;}
+.badge-success{background:rgba(34,197,94,.12);color:var(--success);}
+.badge-warning{background:rgba(245,158,11,.12);color:var(--warning);}
+.badge-danger{background:rgba(239,68,68,.12);color:var(--danger);}
+.badge-info{background:rgba(59,130,246,.12);color:var(--info);}
+.badge-muted{background:var(--surface3);color:var(--muted2);}
+.action-btn{background:none;border:1px solid var(--border2);color:var(--muted2);padding:4px 10px;border-radius:5px;font-size:12px;cursor:pointer;transition:.2s;font-family:'Barlow',sans-serif;margin-right:3px;}
+.action-btn:hover{border-color:var(--accent);color:var(--accent);}
+.action-btn.del:hover{border-color:var(--danger);color:var(--danger);}
+
+/* FORM PANEL */
+.form-panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:22px;}
+.form-panel h4{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;margin-bottom:16px;}
+.form-panel .fp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-panel .fp-group{margin-bottom:12px;}
+.form-panel label{display:block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted2);margin-bottom:5px;}
+.form-panel input,.form-panel select,.form-panel textarea{width:100%;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:10px 13px;border-radius:7px;font-family:'Barlow',sans-serif;font-size:13px;transition:.2s;}
+.form-panel input:focus,.form-panel select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(250,204,21,.1);}
+.form-panel select option{background:#1a1a1a;}
+.fp-actions{display:flex;gap:10px;margin-top:6px;}
+.btn-sm{padding:9px 18px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:'Barlow',sans-serif;transition:.2s;}
+.btn-sm.primary{background:var(--accent);color:#000;}
+.btn-sm.primary:hover{background:var(--accent2);}
+.btn-sm.ghost{background:transparent;border:1px solid var(--border2);color:var(--muted2);}
+.btn-sm.ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+/* LOG */
+.log-entry{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;}
+.log-entry:last-child{border-bottom:none;}
+.log-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.log-icon.ok{background:rgba(34,197,94,.12);}
+.log-icon.info{background:rgba(59,130,246,.12);}
+.log-icon.warn{background:rgba(245,158,11,.12);}
+.log-icon.err{background:rgba(239,68,68,.12);}
+.log-time{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* CONFIRM */
+.confirm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9000;display:none;align-items:center;justify-content:center;}
+.confirm-overlay.open{display:flex;}
+.confirm-box{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:30px;max-width:340px;width:90%;text-align:center;}
+.confirm-box h4{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px;}
+.confirm-box p{font-size:13px;color:var(--muted2);margin-bottom:22px;}
+.confirm-actions{display:flex;gap:10px;}
+
+/* RESPONSIVE */
 @media(max-width:860px){
-  header{padding:0 24px;}
+  header{padding:0 20px;}
   nav .nav-link:not(.nav-cta){display:none;}
   .hamburger{display:flex;}
-  .hero{padding:calc(var(--header-h)+20px) 24px 60px;}
-  section{padding:70px 24px;}
-  .booking-wrap{grid-template-columns:1fr;}
+  .hero{padding:calc(var(--header-h)+20px) 22px 60px;}
+  section{padding:64px 22px;}
+  .booking-wrap,.chart-row{grid-template-columns:1fr;}
   .form-row{grid-template-columns:1fr;}
-  .hero-stats{gap:28px;}
   .cart-drawer{width:100%;}
   .footer-inner{flex-direction:column;}
-  .footer-bottom{flex-direction:column;text-align:center;}
+  .dash-sidebar{transform:translateX(-100%);}
+  .dash-sidebar.mob-open{transform:translateX(0);}
+  .dash-main{margin-left:0;}
+  .dash-content{padding:16px;}
+  .dash-topbar{padding:0 16px;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .form-panel .fp-row{grid-template-columns:1fr;}
 }
 </style>
 </head>
@@ -467,29 +318,23 @@ footer{
 
 <!-- HEADER -->
 <header>
-  <div class="logo">
-    <div class="logo-dot"></div>
-    ARJO X OB
-  </div>
-  <nav id="mainNav">
+  <div class="logo" onclick="scrollTo(0,0)"><div class="logo-dot"></div>ARJO X OB</div>
+  <nav>
     <a class="nav-link" href="#home">Home</a>
     <a class="nav-link" href="#services">Services</a>
     <a class="nav-link" href="#products">Products</a>
     <a class="nav-link" href="#booking">Book Now</a>
     <div class="cart-btn-wrap">
-      <button class="nav-link" onclick="toggleCart()" style="position:relative;">🛒 Cart
+      <button class="nav-link" onclick="toggleCart()">🛒 Cart
         <span class="cart-badge" id="cartBadge" style="display:none">0</span>
       </button>
     </div>
     <button class="nav-cta" onclick="openModal('loginModal')">Login</button>
-    <button class="nav-cta" onclick="toggleTheme()" id="themeBtn" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);">☀ Light</button>
+    <button class="nav-link" onclick="toggleTheme()" id="themeBtn">☀ Light</button>
   </nav>
-  <button class="hamburger" onclick="toggleMobileNav()" aria-label="Open menu">
-    <span></span><span></span><span></span>
-  </button>
+  <button class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
 </header>
 
-<!-- MOBILE NAV -->
 <div class="mobile-nav" id="mobileNav">
   <a class="nav-link" href="#home" onclick="closeMobileNav()">Home</a>
   <a class="nav-link" href="#services" onclick="closeMobileNav()">Services</a>
@@ -511,9 +356,9 @@ footer{
     </div>
   </div>
   <div class="hero-stats">
-    <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Happy Riders</div></div>
-    <div class="stat-item"><div class="stat-num">8yr</div><div class="stat-label">Experience</div></div>
-    <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Rating</div></div>
+    <div><div class="stat-num">500+</div><div class="stat-label">Happy Riders</div></div>
+    <div><div class="stat-num">8yr</div><div class="stat-label">Experience</div></div>
+    <div><div class="stat-num">4.9★</div><div class="stat-label">Rating</div></div>
   </div>
 </section>
 
@@ -523,102 +368,20 @@ footer{
   <div class="section-title">Our Services</div>
   <p class="section-sub">Professional motorcycle care from diagnosis to full customization.</p>
   <div class="services-grid">
-    <div class="service-card">
-      <img src="engines.webp" alt="Engine repair service">
-      <h3>Engine Repair</h3>
-      <p>Full engine diagnostics, rebuilds, and performance tuning by certified mechanics.</p>
-      <div class="service-arrow">Learn more →</div>
-    </div>
-    <div class="service-card">
-      <img src="maint.webp" alt="Motorcycle maintenance">
-      <h3>Maintenance</h3>
-      <p>Scheduled maintenance packages to keep your bike in peak condition year-round.</p>
-      <div class="service-arrow">Learn more →</div>
-    </div>
-    <div class="service-card">
-      <img src="brake.webp" alt="Brake system service">
-      <h3>Brake Systems</h3>
-      <p>Brake pad replacement, fluid flush, disc resurfacing, and full system inspections.</p>
-      <div class="service-arrow">Learn more →</div>
-    </div>
-    <div class="service-card">
-      <img src="cus.webp" alt="Motorcycle customization">
-      <h3>Customization</h3>
-      <p>Custom paint, body kits, exhaust upgrades, and aesthetic modifications.</p>
-      <div class="service-arrow">Learn more →</div>
-    </div>
+    <div class="service-card"><img src="engines.webp" alt="Engine Repair"><h3>Engine Repair</h3><p>Full engine diagnostics, rebuilds, and performance tuning by certified mechanics.</p><div class="service-arrow">Learn more →</div></div>
+    <div class="service-card"><img src="maint.webp" alt="Maintenance"><h3>Maintenance</h3><p>Scheduled maintenance packages to keep your bike in peak condition year-round.</p><div class="service-arrow">Learn more →</div></div>
+    <div class="service-card"><img src="brake.webp" alt="Brake Systems"><h3>Brake Systems</h3><p>Brake pad replacement, fluid flush, disc resurfacing, and full system inspections.</p><div class="service-arrow">Learn more →</div></div>
+    <div class="service-card"><img src="cus.webp" alt="Customization"><h3>Customization</h3><p>Custom paint, body kits, exhaust upgrades, and aesthetic modifications.</p><div class="service-arrow">Learn more →</div></div>
   </div>
 </section>
 
 <!-- PRODUCTS -->
 <section id="products">
   <div class="products-header">
-    <div>
-      <div class="section-tag">Shop</div>
-      <div class="section-title">Products</div>
-    </div>
+    <div><div class="section-tag">Shop</div><div class="section-title">Products</div></div>
     <p class="section-sub" style="margin:0">Quality parts shipped fast or pick up in-store.</p>
   </div>
-  <div class="products-grid">
-    <div class="product-card">
-      <div class="product-img-wrap">
-        <img src="tire.webp" alt="Performance tires">
-        <span class="product-badge">Best Seller</span>
-      </div>
-      <div class="product-info">
-        <div class="product-name">Performance Tires</div>
-        <div class="product-price">₱2,400</div>
-        <div class="product-desc">High-grip compound for all-weather traction.</div>
-        <div class="product-actions">
-          <button class="btn-add-cart" onclick="addToCart('Performance Tires','₱2,400',this)">+ Add to Cart</button>
-          <button class="btn-wishlist" title="Wishlist">♡</button>
-        </div>
-      </div>
-    </div>
-    <div class="product-card">
-      <div class="product-img-wrap">
-        <img src="disk.webp" alt="Brake components">
-      </div>
-      <div class="product-info">
-        <div class="product-name">Brake Components</div>
-        <div class="product-price">₱1,850</div>
-        <div class="product-desc">OEM-grade pads and rotors for reliable stopping power.</div>
-        <div class="product-actions">
-          <button class="btn-add-cart" onclick="addToCart('Brake Components','₱1,850',this)">+ Add to Cart</button>
-          <button class="btn-wishlist" title="Wishlist">♡</button>
-        </div>
-      </div>
-    </div>
-    <div class="product-card">
-      <div class="product-img-wrap">
-        <img src="mot.webp" alt="Engine oils">
-        <span class="product-badge">New</span>
-      </div>
-      <div class="product-info">
-        <div class="product-name">Engine Oils</div>
-        <div class="product-price">₱680</div>
-        <div class="product-desc">Full synthetic and semi-synthetic in all viscosities.</div>
-        <div class="product-actions">
-          <button class="btn-add-cart" onclick="addToCart('Engine Oils','₱680',this)">+ Add to Cart</button>
-          <button class="btn-wishlist" title="Wishlist">♡</button>
-        </div>
-      </div>
-    </div>
-    <div class="product-card">
-      <div class="product-img-wrap">
-        <img src="spark.webp" alt="Spark systems">
-      </div>
-      <div class="product-info">
-        <div class="product-name">Spark Systems</div>
-        <div class="product-price">₱420</div>
-        <div class="product-desc">Iridium and platinum plugs for cleaner ignition.</div>
-        <div class="product-actions">
-          <button class="btn-add-cart" onclick="addToCart('Spark Systems','₱420',this)">+ Add to Cart</button>
-          <button class="btn-wishlist" title="Wishlist">♡</button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="products-grid" id="productsGrid"></div>
 </section>
 
 <!-- BOOKING -->
@@ -628,83 +391,33 @@ footer{
   <div class="booking-wrap">
     <div class="booking-form">
       <div class="form-row">
-        <div class="form-group">
-          <label>First Name</label>
-          <input type="text" placeholder="Juan" id="bFirstName">
-        </div>
-        <div class="form-group">
-          <label>Last Name</label>
-          <input type="text" placeholder="Dela Cruz" id="bLastName">
-        </div>
+        <div class="form-group"><label>First Name</label><input type="text" id="bFirstName" placeholder="Juan"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="bLastName" placeholder="Dela Cruz"></div>
       </div>
-      <div class="form-group">
-        <label>Contact Number</label>
-        <input type="tel" placeholder="09XX XXX XXXX" id="bPhone">
-      </div>
-      <div class="form-group">
-        <label>Service Type</label>
-        <select id="bService">
-          <option value="" disabled selected>Select a service</option>
-          <option>Engine Repair</option>
-          <option>Maintenance</option>
-          <option>Brake Systems</option>
-          <option>Customization</option>
-          <option>General Inspection</option>
+      <div class="form-group"><label>Contact Number</label><input type="tel" id="bPhone" placeholder="09XX XXX XXXX"></div>
+      <div class="form-group"><label>Service Type</label>
+        <select id="bService"><option value="" disabled selected>Select a service</option>
+          <option>Engine Repair</option><option>Maintenance</option>
+          <option>Brake Systems</option><option>Customization</option><option>General Inspection</option>
         </select>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Preferred Date</label>
-          <input type="date" id="bDate">
-        </div>
-        <div class="form-group">
-          <label>Preferred Time</label>
-          <select id="bTime">
-            <option value="" disabled selected>Select time</option>
-            <option>8:00 AM</option>
-            <option>9:00 AM</option>
-            <option>10:00 AM</option>
-            <option>1:00 PM</option>
-            <option>2:00 PM</option>
-            <option>3:00 PM</option>
+        <div class="form-group"><label>Preferred Date</label><input type="date" id="bDate"></div>
+        <div class="form-group"><label>Preferred Time</label>
+          <select id="bTime"><option value="" disabled selected>Select time</option>
+            <option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option>
+            <option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
           </select>
         </div>
       </div>
-      <div class="form-group">
-        <label>Notes (Optional)</label>
-        <textarea placeholder="Describe your motorcycle issue or request..." id="bNotes"></textarea>
-      </div>
-      <button class="btn-primary" style="width:100%;padding:14px;" onclick="submitBooking()">Confirm Booking</button>
+      <div class="form-group"><label>Notes (Optional)</label><textarea id="bNotes" placeholder="Describe your motorcycle issue..."></textarea></div>
+      <button class="btn-primary" style="width:100%;padding:13px;" onclick="submitBooking()">Confirm Booking</button>
     </div>
     <div class="booking-info">
-      <div class="booking-feature">
-        <div class="feature-icon">⏱</div>
-        <div>
-          <div class="feature-title">Same-Day Slots Available</div>
-          <div class="feature-desc">Walk-ins welcome. Book ahead to guarantee your preferred time.</div>
-        </div>
-      </div>
-      <div class="booking-feature">
-        <div class="feature-icon">🔧</div>
-        <div>
-          <div class="feature-title">Expert Mechanics</div>
-          <div class="feature-desc">All technicians are certified with 5+ years of hands-on experience.</div>
-        </div>
-      </div>
-      <div class="booking-feature">
-        <div class="feature-icon">📋</div>
-        <div>
-          <div class="feature-title">Free Inspection</div>
-          <div class="feature-desc">Every service includes a complimentary 20-point bike inspection.</div>
-        </div>
-      </div>
-      <div class="booking-feature">
-        <div class="feature-icon">📍</div>
-        <div>
-          <div class="feature-title">Location</div>
-          <div class="feature-desc">Quezon City, Metro Manila. Open Mon–Sat, 8AM–6PM.</div>
-        </div>
-      </div>
+      <div class="booking-feature"><div class="feature-icon">⏱</div><div><div class="feature-title">Same-Day Slots Available</div><div class="feature-desc">Walk-ins welcome. Book ahead to guarantee your preferred time.</div></div></div>
+      <div class="booking-feature"><div class="feature-icon">🔧</div><div><div class="feature-title">Expert Mechanics</div><div class="feature-desc">All technicians are certified with 5+ years of experience.</div></div></div>
+      <div class="booking-feature"><div class="feature-icon">📋</div><div><div class="feature-title">Free Inspection</div><div class="feature-desc">Every service includes a complimentary 20-point bike inspection.</div></div></div>
+      <div class="booking-feature"><div class="feature-icon">📍</div><div><div class="feature-title">Location</div><div class="feature-desc">Quezon City, Metro Manila. Open Mon–Sat, 8AM–6PM.</div></div></div>
     </div>
   </div>
 </section>
@@ -712,30 +425,10 @@ footer{
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="logo">ARJO X OB</div>
-      <p>Quezon City's trusted motorcycle parts shop and service center since 2018.</p>
-    </div>
-    <div class="footer-links">
-      <h4>Services</h4>
-      <a href="#services">Engine Repair</a>
-      <a href="#services">Maintenance</a>
-      <a href="#services">Brake Systems</a>
-      <a href="#services">Customization</a>
-    </div>
-    <div class="footer-links">
-      <h4>Shop</h4>
-      <a href="#products">Performance Tires</a>
-      <a href="#products">Brake Components</a>
-      <a href="#products">Engine Oils</a>
-      <a href="#products">Spark Systems</a>
-    </div>
-    <div class="footer-links">
-      <h4>Contact</h4>
-      <a href="#">Facebook Page</a>
-      <a href="#">Messenger</a>
-      <a href="#">09XX XXX XXXX</a>
-    </div>
+    <div class="footer-brand"><div class="logo">ARJO X OB</div><p>Quezon City's trusted motorcycle shop since 2018.</p></div>
+    <div class="footer-links"><h4>Services</h4><a href="#services">Engine Repair</a><a href="#services">Maintenance</a><a href="#services">Brake Systems</a></div>
+    <div class="footer-links"><h4>Shop</h4><a href="#products">Performance Tires</a><a href="#products">Brake Components</a><a href="#products">Engine Oils</a></div>
+    <div class="footer-links"><h4>Contact</h4><a href="#">Facebook Page</a><a href="#">Messenger</a><a href="#">09XX XXX XXXX</a></div>
   </div>
   <div class="footer-bottom">
     <p>© 2026 ARJO X OB Motorcycle Parts & Services. All rights reserved.</p>
@@ -746,23 +439,14 @@ footer{
 <!-- CART DRAWER -->
 <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
 <div class="cart-drawer" id="cartDrawer">
-  <div class="cart-header">
-    <h3>🛒 Your Cart</h3>
-    <button class="cart-close" onclick="toggleCart()">✕</button>
-  </div>
-  <div class="cart-items" id="cartItems">
-    <div class="cart-empty"><span>🛒</span>Your cart is empty</div>
-  </div>
+  <div class="cart-header"><h3>🛒 Your Cart</h3><button class="cart-close" onclick="toggleCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty"><span>🛒</span>Your cart is empty</div></div>
   <div class="cart-footer">
-    <div class="cart-total">
-      <span class="cart-total-label">Total</span>
-      <span class="cart-total-val" id="cartTotal">₱0</span>
-    </div>
-    <button class="btn-primary" style="width:100%;padding:14px;" onclick="checkout()">Checkout</button>
+    <div class="cart-total"><span class="cart-total-label">Total</span><span class="cart-total-val" id="cartTotal">₱0</span></div>
+    <button class="btn-primary" style="width:100%;padding:13px;" onclick="checkout()">Checkout</button>
   </div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <!-- LOGIN MODAL -->
@@ -770,7 +454,7 @@ footer{
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
     <div class="modal-logo">ARJO X OB</div>
-    <p class="modal-subtitle">Sign in to access your garage portal</p>
+    <p class="modal-subtitle">Sign in to access your portal</p>
     <div class="role-tabs">
       <button class="role-tab active" onclick="selectRole(this,'User')">User</button>
       <button class="role-tab" onclick="selectRole(this,'Admin')">Admin</button>
@@ -778,165 +462,604 @@ footer{
     </div>
     <input class="input-field" type="email" id="loginEmail" placeholder="Email address">
     <input class="input-field" type="password" id="loginPass" placeholder="Password">
-    <div class="privacy-note">🔒 Your login info is used only to verify your account and protect access to garage services.</div>
+    <div class="privacy-note">🔒 Your login info is only used to verify your account access.</div>
     <button class="btn-submit" onclick="login()">Sign In</button>
     <button class="btn-cancel" onclick="closeModal('loginModal')">Cancel</button>
     <div class="login-err" id="loginErr"></div>
-  </div>
-</div>
-
-<!-- DASHBOARD MODAL -->
-<div class="modal-overlay" id="dashModal">
-  <div class="modal-box dash-box">
-    <button class="modal-close" onclick="closeModal('dashModal')">✕</button>
-    <div id="dashContent"></div>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">Demo password: <strong style="color:var(--accent)">1234</strong></p>
   </div>
 </div>
 
 <!-- BOOKING CONFIRM MODAL -->
 <div class="modal-overlay" id="bookingModal">
   <div class="modal-box" style="text-align:center;">
-    <div style="font-size:48px;margin-bottom:16px;">✅</div>
+    <div style="font-size:46px;margin-bottom:14px;">✅</div>
     <div class="modal-logo">Booking Confirmed!</div>
-    <p style="color:var(--muted);font-size:14px;margin-bottom:24px;" id="bookingConfirmMsg"></p>
+    <p style="color:var(--muted2);font-size:14px;margin:10px 0 22px;" id="bookingConfirmMsg"></p>
     <button class="btn-submit" onclick="closeModal('bookingModal')">Done</button>
   </div>
 </div>
 
+<!-- CONFIRM MODAL -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <h4 id="confirmTitle">Are you sure?</h4>
+    <p id="confirmMsg">This cannot be undone.</p>
+    <div class="confirm-actions">
+      <button class="btn-sm ghost" style="flex:1" onclick="closeConfirm()">Cancel</button>
+      <button class="btn-sm primary" style="flex:1;background:var(--danger);color:#fff;" id="confirmOkBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dash-overlay" id="dashOverlay">
+  <div class="dash-sidebar" id="dashSidebar">
+    <div class="dash-sidebar-header">
+      <div class="dash-logo">ARJO X OB</div>
+      <div class="dash-role-chip" id="sidebarRole">Admin</div>
+    </div>
+    <div class="dash-nav" id="dashNav"></div>
+    <div class="dash-sidebar-footer">
+      <button class="dash-logout-btn" onclick="logout()">🚪 Log Out</button>
+    </div>
+  </div>
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="hamburger" id="dashHamBtn" onclick="document.getElementById('dashSidebar').classList.toggle('mob-open')" style="display:none"><span></span><span></span><span></span></button>
+        <div class="dash-page-title" id="dashPageTitle">Overview</div>
+      </div>
+      <div class="dash-user-chip">
+        <div class="dash-user-avatar" id="dashAvatar">A</div>
+        <span id="dashUserLabel">Admin</span>
+      </div>
+    </div>
+    <div class="dash-content" id="dashContent"></div>
+  </div>
+</div>
+
 <script>
-// ── STATE ──
-let cart = [];
-let selectedRole = 'User';
+/* ════════════════════════════════════════
+   MOCK DATABASE  — Supabase-ready structure
+   Replace each DB.* method with Supabase calls:
+     const sb = createClient(SUPABASE_URL, ANON_KEY)
+     DB.getBookings() → await sb.from('bookings').select('*')
+     DB.addProduct(p) → await sb.from('products').insert(p)
+     DB.updateUser(id,u) → await sb.from('users').update(u).eq('id',id)
+     DB.deleteBooking(id) → await sb.from('bookings').delete().eq('id',id)
+     Login → await sb.auth.signInWithPassword({email,password})
+════════════════════════════════════════ */
+const DB = {
+  _uid: {u:6,p:6,b:6},
+  users: [
+    {id:1,name:'Juan Dela Cruz', email:'juan@email.com',  role:'User',       status:'Active',  joined:'2024-01-10'},
+    {id:2,name:'Maria Santos',   email:'maria@email.com', role:'User',       status:'Active',  joined:'2024-02-15'},
+    {id:3,name:'Pedro Reyes',    email:'pedro@email.com', role:'Admin',      status:'Active',  joined:'2023-11-20'},
+    {id:4,name:'Ana Gomez',      email:'ana@email.com',   role:'User',       status:'Inactive',joined:'2024-03-05'},
+    {id:5,name:'Carlo Manalo',   email:'carlo@email.com', role:'User',       status:'Active',  joined:'2024-04-18'},
+  ],
+  products: [
+    {id:1,name:'Performance Tires', price:2400,category:'Tires',   stock:32,status:'Active',  badge:'Best Seller',emoji:'🔩'},
+    {id:2,name:'Brake Components',  price:1850,category:'Brakes',  stock:18,status:'Active',  badge:'',           emoji:'🔧'},
+    {id:3,name:'Engine Oils',       price:680, category:'Fluids',  stock:55,status:'Active',  badge:'New',        emoji:'🛢'},
+    {id:4,name:'Spark Systems',     price:420, category:'Ignition',stock:40,status:'Active',  badge:'',           emoji:'⚡'},
+    {id:5,name:'Air Filters',       price:350, category:'Engine',  stock:0, status:'Inactive',badge:'',           emoji:'🌬'},
+  ],
+  bookings: [
+    {id:1,name:'Juan Dela Cruz',service:'Engine Repair',    date:'2026-05-10',time:'9:00 AM', status:'Confirmed',phone:'09171234567'},
+    {id:2,name:'Maria Santos',  service:'Maintenance',      date:'2026-05-11',time:'10:00 AM',status:'Pending',  phone:'09281234567'},
+    {id:3,name:'Pedro Reyes',   service:'Brake Systems',    date:'2026-05-12',time:'1:00 PM', status:'Confirmed',phone:'09391234567'},
+    {id:4,name:'Ana Gomez',     service:'Customization',    date:'2026-05-13',time:'2:00 PM', status:'Cancelled',phone:'09501234567'},
+    {id:5,name:'Carlo Manalo',  service:'General Inspection',date:'2026-05-14',time:'8:00 AM',status:'Pending',  phone:'09611234567'},
+  ],
+  logs: [
+    {type:'ok',  icon:'✅',text:'Admin Pedro Reyes logged in',           time:'Today 10:32 AM'},
+    {type:'info',icon:'ℹ', text:'Product "Air Filters" marked inactive', time:'Today 10:15 AM'},
+    {type:'warn',icon:'⚠', text:'Stock low: Brake Components (18 left)', time:'Today 09:50 AM'},
+    {type:'err', icon:'🚫',text:'Failed login attempt — unknown email',  time:'Today 09:44 AM'},
+    {type:'ok',  icon:'✅',text:'Booking #3 confirmed by admin',          time:'Today 09:30 AM'},
+    {type:'info',icon:'ℹ', text:'New booking from Carlo Manalo',         time:'Today 09:12 AM'},
+    {type:'ok',  icon:'✅',text:'Product "Engine Oils" updated',          time:'Yesterday 4:10 PM'},
+    {type:'err', icon:'🚫',text:'DB connection retry (resolved)',         time:'Yesterday 3:55 PM'},
+  ],
+  getUsers:()=>[...DB.users],
+  getProducts:()=>[...DB.products],
+  getBookings:()=>[...DB.bookings],
+  getLogs:()=>[...DB.logs],
+  addUser(u){u.id=DB._uid.u++;DB.users.push(u);DB._log('ok','✅',`User "${u.name}" added`);},
+  updateUser(id,u){const i=DB.users.findIndex(x=>x.id===id);if(i>-1){DB.users[i]={...DB.users[i],...u};DB._log('info','ℹ',`User "${u.name}" updated`);}},
+  deleteUser(id){const u=DB.users.find(x=>x.id===id);DB.users=DB.users.filter(x=>x.id!==id);DB._log('warn','⚠',`User "${u?.name}" deleted`);},
+  addProduct(p){p.id=DB._uid.p++;DB.products.push(p);DB._log('ok','✅',`Product "${p.name}" added`);},
+  updateProduct(id,p){const i=DB.products.findIndex(x=>x.id===id);if(i>-1){DB.products[i]={...DB.products[i],...p};DB._log('info','ℹ',`Product "${p.name}" updated`);}},
+  deleteProduct(id){const p=DB.products.find(x=>x.id===id);DB.products=DB.products.filter(x=>x.id!==id);DB._log('warn','⚠',`Product "${p?.name}" deleted`);},
+  updateBooking(id,status){const i=DB.bookings.findIndex(x=>x.id===id);if(i>-1){DB.bookings[i].status=status;DB._log('ok','✅',`Booking #${id} set to "${status}"`);return true;}return false;},
+  deleteBooking(id){DB.bookings=DB.bookings.filter(x=>x.id!==id);DB._log('warn','⚠',`Booking #${id} deleted`);},
+  addBooking(b){b.id=DB._uid.b++;DB.bookings.push(b);DB._log('info','ℹ',`New booking from ${b.name}`);},
+  _log(type,icon,text){DB.logs.unshift({type,icon,text,time:'Just now'});}
+};
 
-// ── THEME ──
+/* ── STATE ── */
+let currentRole='User';
+let cart=[];
+let confirmCb=null;
+let editMode=null; // {type,id}
+
+/* ── THEME / NAV ── */
 function toggleTheme(){
-  const body = document.body;
-  const btn = document.getElementById('themeBtn');
-  if(body.getAttribute('data-theme') === 'light'){
-    body.removeAttribute('data-theme');
-    btn.textContent = '☀ Light';
-  } else {
-    body.setAttribute('data-theme','light');
-    btn.textContent = '🌙 Dark';
-  }
+  const b=document.body,btn=document.getElementById('themeBtn');
+  b.getAttribute('data-theme')==='light'?(b.removeAttribute('data-theme'),btn.textContent='☀ Light'):(b.setAttribute('data-theme','light'),btn.textContent='🌙 Dark');
 }
+function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('open');}
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');}
 
-// ── NAV ──
-function toggleMobileNav(){
-  document.getElementById('mobileNav').classList.toggle('open');
-}
-function closeMobileNav(){
-  document.getElementById('mobileNav').classList.remove('open');
-}
+/* ── MODAL ── */
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){['loginModal','bookingModal'].forEach(closeModal);closeConfirm();}});
 
-// ── MODAL ──
-function openModal(id){
-  document.getElementById(id).classList.add('open');
-}
-function closeModal(id){
-  document.getElementById(id).classList.remove('open');
-}
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape'){
-    ['loginModal','dashModal','bookingModal'].forEach(id => closeModal(id));
-  }
-});
-
-// ── LOGIN ──
-function selectRole(btn, role){
-  selectedRole = role;
-  document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+/* ── LOGIN ── */
+function selectRole(btn,role){
+  currentRole=role;
+  document.querySelectorAll('.role-tab').forEach(t=>t.classList.remove('active'));
   btn.classList.add('active');
 }
-
 function login(){
-  const pass = document.getElementById('loginPass').value;
-  const err = document.getElementById('loginErr');
-  if(!pass){ err.textContent = 'Please enter your password'; return; }
-  if(pass === '1234'){
+  const pass=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginErr');
+  if(!pass){err.textContent='Please enter a password';return;}
+  if(pass==='1234'){
     closeModal('loginModal');
-    document.getElementById('loginPass').value = '';
-    err.textContent = '';
-    showDashboard(selectedRole);
+    document.getElementById('loginPass').value='';
+    err.textContent='';
+    openDashboard(currentRole);
   } else {
-    err.textContent = 'Incorrect password. (Demo: use 1234)';
+    err.textContent='Incorrect password. Demo: use 1234';
   }
 }
-
-function showDashboard(role){
-  const content = document.getElementById('dashContent');
-  let buttons = '';
-  if(role === 'Admin' || role === 'Superadmin'){
-    buttons += `
-      <div class="dash-grid">
-        <button class="dash-btn" onclick="showToast('Opening User Management...')"><span>👥</span>User Management</button>
-        <button class="dash-btn" onclick="showToast('Opening Product Management...')"><span>📦</span>Product Management</button>
-        <button class="dash-btn" onclick="showToast('Opening Reports...')"><span>📊</span>Reports</button>
-        <button class="dash-btn" onclick="showToast('Opening Settings...')"><span>⚙</span>Settings</button>
-      </div>`;
-    if(role === 'Superadmin'){
-      buttons += `<button class="dash-btn" style="width:100%;margin-bottom:10px;" onclick="showToast('Opening System Logs...')"><span>🖥</span> System Logs</button>`;
-    }
-  } else {
-    buttons += `
-      <div class="dash-grid">
-        <button class="dash-btn" onclick="showToast('Opening My Bookings...')"><span>📋</span>My Bookings</button>
-        <button class="dash-btn" onclick="closeModal('dashModal');document.querySelector(\'#booking\').scrollIntoView()"><span>🔧</span>Book Service</button>
-      </div>`;
-  }
-
-  content.innerHTML = `
-    <div class="modal-logo">Welcome back!</div>
-    <div class="dash-role-badge">${role} Portal</div>
-    ${buttons}
-    <button class="dash-btn-logout" onclick="logout()">Log Out</button>
-  `;
-  openModal('dashModal');
-}
-
 function logout(){
-  closeModal('dashModal');
+  document.getElementById('dashOverlay').classList.remove('open');
   showToast('Logged out successfully');
 }
 
-// ── CART ──
-function toggleCart(){
-  document.getElementById('cartDrawer').classList.toggle('open');
-  document.getElementById('cartOverlay').classList.toggle('open');
+/* ── DASHBOARD SETUP ── */
+const NAV_CONFIG={
+  Admin:[
+    {page:'overview', icon:'📊',label:'Overview'},
+    {page:'bookings', icon:'📋',label:'Bookings'},
+    {page:'products', icon:'📦',label:'Product Management'},
+    {page:'users',    icon:'👥',label:'User Management'},
+    {page:'reports',  icon:'📈',label:'Reports'},
+    {page:'settings', icon:'⚙', label:'Settings'},
+  ],
+  Superadmin:[
+    {page:'overview', icon:'📊',label:'Overview'},
+    {page:'bookings', icon:'📋',label:'Bookings'},
+    {page:'products', icon:'📦',label:'Product Management'},
+    {page:'users',    icon:'👥',label:'User Management'},
+    {page:'reports',  icon:'📈',label:'Reports'},
+    {page:'settings', icon:'⚙', label:'Settings'},
+    {page:'logs',     icon:'🖥', label:'System Logs'},
+  ],
+  User:[
+    {page:'mybookings',icon:'📋',label:'My Bookings'},
+    {page:'shop',      icon:'🛒',label:'Shop'},
+  ]
+};
+
+function openDashboard(role){
+  currentRole=role;
+  document.getElementById('dashOverlay').classList.add('open');
+  document.getElementById('sidebarRole').textContent=role;
+  document.getElementById('dashUserLabel').textContent=role;
+  document.getElementById('dashAvatar').textContent=role[0];
+  if(window.innerWidth<=860) document.getElementById('dashHamBtn').style.display='flex';
+  buildNav(role);
+  loadPage('overview');
 }
 
-function addToCart(name, priceStr, btn){
-  const price = parseInt(priceStr.replace(/[^\d]/g,''));
-  const existing = cart.find(i => i.name === name);
-  if(existing){ existing.qty++; }
-  else { cart.push({name, price, qty:1}); }
-  renderCart();
-  showToast(name + ' added to cart!');
-  btn.textContent = '✓ Added';
-  setTimeout(() => btn.textContent = '+ Add to Cart', 1500);
+function buildNav(role){
+  const items=NAV_CONFIG[role]||NAV_CONFIG.User;
+  document.getElementById('dashNav').innerHTML=items.map(i=>
+    `<button class="dash-nav-item" id="nb_${i.page}" onclick="loadPage('${i.page}')">
+      <span class="nav-icon">${i.icon}</span>${i.label}
+    </button>`).join('');
 }
 
+function setActiveNav(page){
+  document.querySelectorAll('.dash-nav-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('nb_'+page)?.classList.add('active');
+}
+
+/* ── PAGE ROUTER ── */
+const PAGE_TITLES={overview:'Overview',bookings:'Bookings',products:'Product Management',users:'User Management',reports:'Reports',settings:'Settings',logs:'System Logs',mybookings:'My Bookings',shop:'Shop'};
+
+function loadPage(page){
+  setActiveNav(page);
+  document.getElementById('dashPageTitle').textContent=PAGE_TITLES[page]||page;
+  const c=document.getElementById('dashContent');
+  if(page==='overview')    c.innerHTML=pgOverview();
+  else if(page==='bookings')  c.innerHTML=pgBookings();
+  else if(page==='products')  c.innerHTML=pgProducts();
+  else if(page==='users')     c.innerHTML=pgUsers();
+  else if(page==='reports')   c.innerHTML=pgReports();
+  else if(page==='settings')  c.innerHTML=pgSettings();
+  else if(page==='logs')      c.innerHTML=pgLogs();
+  else if(page==='mybookings') c.innerHTML=pgMyBookings();
+  else if(page==='shop')      c.innerHTML=pgShop();
+  // animate donut after render
+  setTimeout(animateDonuts,100);
+}
+
+function animateDonuts(){
+  document.querySelectorAll('.donut-val[data-pct]').forEach(el=>{
+    const pct=parseFloat(el.getAttribute('data-pct'));
+    el.style.strokeDasharray=`${Math.round(pct*220/100)} 360`;
+  });
+}
+
+/* ═══ PAGES ═══ */
+
+/* OVERVIEW */
+function pgOverview(){
+  const bks=DB.getBookings(),prd=DB.getProducts(),usr=DB.getUsers();
+  const confirmed=bks.filter(b=>b.status==='Confirmed').length;
+  const pct=bks.length?Math.round(confirmed/bks.length*100):0;
+  const bars=[65,80,55,90,70,95].map((v,i)=>({l:['Mon','Tue','Wed','Thu','Fri','Sat'][i],v}));
+  const maxB=Math.max(...bars.map(d=>d.v));
+  return `
+  <div class="stats-row">
+    <div class="stat-card yellow"><div class="stat-card-icon">📋</div><div class="stat-card-val">${bks.length}</div><div class="stat-card-label">Total Bookings</div><div class="stat-card-trend trend-up">↑ 12% this week</div></div>
+    <div class="stat-card green"><div class="stat-card-icon">✅</div><div class="stat-card-val">${confirmed}</div><div class="stat-card-label">Confirmed</div><div class="stat-card-trend trend-up">↑ 8% this week</div></div>
+    <div class="stat-card orange"><div class="stat-card-icon">📦</div><div class="stat-card-val">${prd.filter(p=>p.status==='Active').length}</div><div class="stat-card-label">Active Products</div><div class="stat-card-trend">— no change</div></div>
+    <div class="stat-card blue"><div class="stat-card-icon">👥</div><div class="stat-card-val">${usr.length}</div><div class="stat-card-label">Users</div><div class="stat-card-trend trend-up">↑ 3 new this month</div></div>
+  </div>
+  <div class="chart-row">
+    <div class="chart-card"><h4>Bookings This Week</h4>
+      <div class="bar-chart">${bars.map(d=>`<div class="bar-wrap"><div class="bar" style="height:${Math.round(d.v/maxB*90)}px"></div><div class="bar-label">${d.l}</div></div>`).join('')}</div>
+    </div>
+    <div class="chart-card"><h4>Booking Status</h4>
+      <div class="donut-wrap">
+        <div class="donut"><svg viewBox="0 0 100 100" width="90" height="90"><circle class="donut-bg" cx="50" cy="50" r="35"/><circle class="donut-val" cx="50" cy="50" r="35" data-pct="${pct}"/></svg><div class="donut-center">${pct}%</div></div>
+        <div class="donut-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Confirmed: ${confirmed}</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--warning)"></div>Pending: ${bks.filter(b=>b.status==='Pending').length}</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--danger)"></div>Cancelled: ${bks.filter(b=>b.status==='Cancelled').length}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dash-table-wrap">
+    <div class="dash-table-header"><h4>Recent Bookings</h4><button class="btn-sm ghost" onclick="loadPage('bookings')">View All →</button></div>
+    <table><thead><tr><th>Name</th><th>Service</th><th>Date</th><th>Status</th></tr></thead><tbody>
+      ${bks.slice(0,4).map(b=>`<tr><td>${b.name}</td><td>${b.service}</td><td>${b.date}</td><td><span class="badge ${statusBadge(b.status)}">${b.status}</span></td></tr>`).join('')}
+    </tbody></table>
+  </div>`;
+}
+
+/* BOOKINGS */
+function pgBookings(){
+  const bks=DB.getBookings();
+  return `
+  <div class="dash-section-title">All Bookings</div>
+  <div class="dash-table-wrap">
+    <div class="dash-table-header"><h4>Booking Records (${bks.length})</h4>
+      <input class="dash-search" placeholder="Search…" oninput="filterTbody(this,'bkTbody')">
+    </div>
+    <table><thead><tr><th>#</th><th>Name</th><th>Service</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody id="bkTbody">${bks.map(b=>`<tr>
+      <td>#${b.id}</td><td>${b.name}</td><td>${b.service}</td><td>${b.date}</td><td>${b.time}</td>
+      <td><span class="badge ${statusBadge(b.status)}">${b.status}</span></td>
+      <td>
+        <button class="action-btn" onclick="setBkStatus(${b.id},'Confirmed')">✅ Confirm</button>
+        <button class="action-btn" onclick="setBkStatus(${b.id},'Cancelled')">❌ Cancel</button>
+        <button class="action-btn del" onclick="askConfirm('Delete booking #${b.id}?','This cannot be undone.',()=>{DB.deleteBooking(${b.id});loadPage('bookings');})">🗑</button>
+      </td>
+    </tr>`).join('')}</tbody></table>
+  </div>`;
+}
+function setBkStatus(id,status){DB.updateBooking(id,status);loadPage('bookings');showToast(`Booking #${id} → ${status}`);}
+
+/* PRODUCTS */
+function pgProducts(editId=null){
+  const prds=DB.getProducts();
+  const ed=editId?prds.find(p=>p.id===editId):null;
+  const cats=['Tires','Brakes','Fluids','Ignition','Engine'];
+  return `
+  <div class="dash-section-title">Product Management</div>
+  <div class="form-panel">
+    <h4>${ed?'✏ Edit Product':'➕ Add New Product'}</h4>
+    <div class="fp-row">
+      <div class="fp-group"><label>Product Name</label><input id="pName" value="${ed?.name||''}" placeholder="e.g. Performance Tires"></div>
+      <div class="fp-group"><label>Category</label><select id="pCat">${cats.map(c=>`<option ${ed?.category===c?'selected':''}>${c}</option>`).join('')}</select></div>
+    </div>
+    <div class="fp-row">
+      <div class="fp-group"><label>Price (₱)</label><input id="pPrice" type="number" value="${ed?.price||''}" placeholder="0"></div>
+      <div class="fp-group"><label>Stock</label><input id="pStock" type="number" value="${ed?.stock||''}" placeholder="0"></div>
+    </div>
+    <div class="fp-row">
+      <div class="fp-group"><label>Badge</label><input id="pBadge" value="${ed?.badge||''}" placeholder="Best Seller / New / etc."></div>
+      <div class="fp-group"><label>Status</label><select id="pStatus"><option ${ed?.status!=='Inactive'?'selected':''}>Active</option><option ${ed?.status==='Inactive'?'selected':''}>Inactive</option></select></div>
+    </div>
+    <div class="fp-actions">
+      <button class="btn-sm primary" onclick="${ed?`saveProduct(${editId})`:'addProduct()'}">${ed?'Save Changes':'Add Product'}</button>
+      ${ed?`<button class="btn-sm ghost" onclick="loadPage('products')">Cancel</button>`:''}
+    </div>
+  </div>
+  <div class="dash-table-wrap">
+    <div class="dash-table-header"><h4>All Products (${prds.length})</h4>
+      <input class="dash-search" placeholder="Search…" oninput="filterTbody(this,'prdTbody')">
+    </div>
+    <table><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody id="prdTbody">${prds.map(p=>`<tr>
+      <td>#${p.id}</td>
+      <td>${p.name} ${p.badge?`<span class="badge badge-info" style="font-size:9px">${p.badge}</span>`:''}</td>
+      <td>${p.category}</td>
+      <td>₱${p.price.toLocaleString()}</td>
+      <td><span class="badge ${p.stock===0?'badge-danger':p.stock<20?'badge-warning':'badge-success'}">${p.stock}</span></td>
+      <td><span class="badge ${p.status==='Active'?'badge-success':'badge-muted'}">${p.status}</span></td>
+      <td>
+        <button class="action-btn" onclick="editProduct(${p.id})">✏ Edit</button>
+        <button class="action-btn del" onclick="askConfirm('Delete product?','\'${p.name}\' will be removed.',()=>{DB.deleteProduct(${p.id});renderPublicProducts();loadPage('products');})">🗑</button>
+      </td>
+    </tr>`).join('')}</tbody></table>
+  </div>`;
+}
+function editProduct(id){
+  document.getElementById('dashContent').innerHTML=pgProducts(id);
+  document.getElementById('dashPageTitle').textContent='Edit Product';
+}
+function addProduct(){
+  const name=gv('pName'),cat=gv('pCat'),price=+gv('pPrice'),stock=+gv('pStock'),badge=gv('pBadge'),status=gv('pStatus');
+  if(!name||isNaN(price)||isNaN(stock)){showToast('Fill all required fields');return;}
+  DB.addProduct({name,category:cat,price,stock,badge,status,emoji:'📦'});
+  renderPublicProducts();loadPage('products');showToast('Product added!');
+}
+function saveProduct(id){
+  const name=gv('pName'),cat=gv('pCat'),price=+gv('pPrice'),stock=+gv('pStock'),badge=gv('pBadge'),status=gv('pStatus');
+  if(!name||isNaN(price)||isNaN(stock)){showToast('Fill all required fields');return;}
+  DB.updateProduct(id,{name,category:cat,price,stock,badge,status});
+  renderPublicProducts();loadPage('products');showToast('Product updated!');
+}
+
+/* USERS */
+function pgUsers(editId=null){
+  const users=DB.getUsers();
+  const ed=editId?users.find(u=>u.id===editId):null;
+  return `
+  <div class="dash-section-title">User Management</div>
+  <div class="form-panel">
+    <h4>${ed?'✏ Edit User':'➕ Add New User'}</h4>
+    <div class="fp-row">
+      <div class="fp-group"><label>Full Name</label><input id="uName" value="${ed?.name||''}" placeholder="Juan Dela Cruz"></div>
+      <div class="fp-group"><label>Email</label><input id="uEmail" type="email" value="${ed?.email||''}" placeholder="user@email.com"></div>
+    </div>
+    <div class="fp-row">
+      <div class="fp-group"><label>Role</label><select id="uRole">${['User','Admin','Superadmin'].map(r=>`<option ${ed?.role===r?'selected':''}>${r}</option>`).join('')}</select></div>
+      <div class="fp-group"><label>Status</label><select id="uStatus"><option ${ed?.status!=='Inactive'?'selected':''}>Active</option><option ${ed?.status==='Inactive'?'selected':''}>Inactive</option></select></div>
+    </div>
+    <div class="fp-actions">
+      <button class="btn-sm primary" onclick="${ed?`saveUser(${editId})`:'addUser()'}">${ed?'Save Changes':'Add User'}</button>
+      ${ed?`<button class="btn-sm ghost" onclick="loadPage('users')">Cancel</button>`:''}
+    </div>
+  </div>
+  <div class="dash-table-wrap">
+    <div class="dash-table-header"><h4>All Users (${users.length})</h4>
+      <input class="dash-search" placeholder="Search…" oninput="filterTbody(this,'usrTbody')">
+    </div>
+    <table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+    <tbody id="usrTbody">${users.map(u=>`<tr>
+      <td>#${u.id}</td><td>${u.name}</td><td>${u.email}</td>
+      <td><span class="badge ${u.role==='Superadmin'?'badge-danger':u.role==='Admin'?'badge-warning':'badge-info'}">${u.role}</span></td>
+      <td><span class="badge ${u.status==='Active'?'badge-success':'badge-muted'}">${u.status}</span></td>
+      <td>${u.joined}</td>
+      <td>
+        <button class="action-btn" onclick="editUser(${u.id})">✏ Edit</button>
+        <button class="action-btn del" onclick="askConfirm('Delete user?','\'${u.name}\' will be removed.',()=>{DB.deleteUser(${u.id});loadPage('users');})">🗑</button>
+      </td>
+    </tr>`).join('')}</tbody></table>
+  </div>`;
+}
+function editUser(id){document.getElementById('dashContent').innerHTML=pgUsers(id);document.getElementById('dashPageTitle').textContent='Edit User';}
+function addUser(){
+  const name=gv('uName'),email=gv('uEmail'),role=gv('uRole'),status=gv('uStatus');
+  if(!name||!email){showToast('Name and email required');return;}
+  DB.addUser({name,email,role,status,joined:new Date().toISOString().slice(0,10)});
+  loadPage('users');showToast('User added!');
+}
+function saveUser(id){
+  const name=gv('uName'),email=gv('uEmail'),role=gv('uRole'),status=gv('uStatus');
+  if(!name||!email){showToast('Fill all fields');return;}
+  DB.updateUser(id,{name,email,role,status});
+  loadPage('users');showToast('User updated!');
+}
+
+/* REPORTS */
+function pgReports(){
+  const bks=DB.getBookings(),prd=DB.getProducts();
+  const rev=bks.filter(b=>b.status==='Confirmed').length*1800;
+  const bars2=[{l:'Wk1',v:72},{l:'Wk2',v:88},{l:'Wk3',v:60},{l:'Wk4',v:95},{l:'Wk5',v:80}];
+  const maxB=Math.max(...bars2.map(d=>d.v));
+  const svcPct=60;
+  return `
+  <div class="dash-section-title">Reports & Analytics</div>
+  <div class="stats-row">
+    <div class="stat-card yellow"><div class="stat-card-icon">💰</div><div class="stat-card-val">₱${rev.toLocaleString()}</div><div class="stat-card-label">Est. Revenue</div></div>
+    <div class="stat-card green"><div class="stat-card-icon">📋</div><div class="stat-card-val">${bks.filter(b=>b.status==='Confirmed').length}</div><div class="stat-card-label">Confirmed</div></div>
+    <div class="stat-card orange"><div class="stat-card-icon">⏳</div><div class="stat-card-val">${bks.filter(b=>b.status==='Pending').length}</div><div class="stat-card-label">Pending</div></div>
+    <div class="stat-card blue"><div class="stat-card-icon">❌</div><div class="stat-card-val">${bks.filter(b=>b.status==='Cancelled').length}</div><div class="stat-card-label">Cancelled</div></div>
+  </div>
+  <div class="chart-row">
+    <div class="chart-card"><h4>Revenue by Week</h4>
+      <div class="bar-chart">${bars2.map(d=>`<div class="bar-wrap"><div class="bar" style="height:${Math.round(d.v/maxB*90)}px"></div><div class="bar-label">${d.l}</div></div>`).join('')}</div>
+    </div>
+    <div class="chart-card"><h4>Services Breakdown</h4>
+      <div class="donut-wrap">
+        <div class="donut"><svg viewBox="0 0 100 100" width="90" height="90"><circle class="donut-bg" cx="50" cy="50" r="35"/><circle class="donut-val" cx="50" cy="50" r="35" data-pct="${svcPct}"/></svg><div class="donut-center">${svcPct}%</div></div>
+        <div class="donut-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Engine Repair: 2</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div>Maintenance: 1</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--info)"></div>Brakes: 1</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--success)"></div>Others: 1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dash-table-wrap">
+    <div class="dash-table-header"><h4>Inventory Status</h4></div>
+    <table><thead><tr><th>Product</th><th>Category</th><th>Stock</th><th>Status</th></tr></thead><tbody>
+      ${prd.map(p=>`<tr><td>${p.name}</td><td>${p.category}</td>
+        <td><span class="badge ${p.stock===0?'badge-danger':p.stock<20?'badge-warning':'badge-success'}">${p.stock} units</span></td>
+        <td><span class="badge ${p.status==='Active'?'badge-success':'badge-muted'}">${p.status}</span></td></tr>`).join('')}
+    </tbody></table>
+  </div>`;
+}
+
+/* SETTINGS */
+function pgSettings(){
+  return `
+  <div class="dash-section-title">Settings</div>
+  <div class="form-panel" style="max-width:520px;">
+    <h4>Shop Information</h4>
+    <div class="fp-group"><label>Shop Name</label><input value="ARJO X OB Motorcycle Parts & Services"></div>
+    <div class="fp-group"><label>Location</label><input value="Quezon City, Metro Manila"></div>
+    <div class="fp-group"><label>Contact Number</label><input value="09XX XXX XXXX"></div>
+    <div class="fp-group"><label>Operating Hours</label><input value="Mon–Sat, 8:00 AM – 6:00 PM"></div>
+    <div class="fp-actions"><button class="btn-sm primary" onclick="showToast('Settings saved!')">Save Changes</button></div>
+  </div>
+  <div class="form-panel" style="max-width:520px;">
+    <h4>Appearance</h4>
+    <div class="fp-group"><label>Theme</label>
+      <select onchange="if(this.value==='light'){document.body.setAttribute('data-theme','light');document.getElementById('themeBtn').textContent='🌙 Dark';}else{document.body.removeAttribute('data-theme');document.getElementById('themeBtn').textContent='☀ Light';}">
+        <option value="dark">Dark Mode</option><option value="light">Light Mode</option>
+      </select>
+    </div>
+    <div class="fp-actions"><button class="btn-sm primary" onclick="showToast('Appearance saved!')">Save</button></div>
+  </div>
+  ${currentRole==='Superadmin'?`
+  <div class="form-panel" style="max-width:520px;border-color:rgba(239,68,68,.3);">
+    <h4 style="color:var(--danger)">⚠ Danger Zone</h4>
+    <div class="fp-group"><label>Reset Database to Demo Defaults</label></div>
+    <div class="fp-actions"><button class="btn-sm primary" style="background:var(--danger);color:#fff;" onclick="askConfirm('Reset Database?','All data will be restored to demo defaults.',()=>showToast('Database reset (demo only)'))">Reset DB</button></div>
+  </div>`:''}`;
+}
+
+/* LOGS */
+function pgLogs(){
+  const logs=DB.getLogs();
+  return `
+  <div class="dash-section-title">System Logs</div>
+  <div class="dash-table-wrap">
+    <div class="dash-table-header"><h4>Activity Log (${logs.length} entries)</h4>
+      <input class="dash-search" placeholder="Filter…" oninput="filterLogs(this)">
+    </div>
+    <div id="logsList">${logs.map(l=>`
+      <div class="log-entry">
+        <div class="log-icon ${l.type}">${l.icon}</div>
+        <div><div>${l.text}</div><div class="log-time">${l.time}</div></div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+function filterLogs(input){
+  const q=input.value.toLowerCase();
+  document.querySelectorAll('#logsList .log-entry').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none');
+}
+
+/* MY BOOKINGS (User) */
+function pgMyBookings(){
+  const bks=DB.getBookings().slice(0,2);
+  return `
+  <div class="dash-section-title">My Bookings</div>
+  ${bks.length?`<div class="dash-table-wrap"><table><thead><tr><th>#</th><th>Service</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody>
+    ${bks.map(b=>`<tr><td>#${b.id}</td><td>${b.service}</td><td>${b.date}</td><td>${b.time}</td>
+      <td><span class="badge ${statusBadge(b.status)}">${b.status}</span></td></tr>`).join('')}
+  </tbody></table></div>`:'<p style="color:var(--muted)">No bookings yet.</p>'}
+  <div style="margin-top:18px;"><button class="btn-sm primary" onclick="logout();setTimeout(()=>{document.getElementById(\'booking\').scrollIntoView({behavior:\'smooth\'})},300)">+ Book a Service</button></div>`;
+}
+
+/* SHOP (User) */
+function pgShop(){
+  return `
+  <div class="dash-section-title">Shop</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;">
+    ${DB.getProducts().filter(p=>p.status==='Active').map(p=>`
+      <div class="stat-card yellow">
+        <div class="stat-card-icon">${p.emoji}</div>
+        <div style="font-weight:700;font-size:14px;">${p.name}</div>
+        <div class="stat-card-val">₱${p.price.toLocaleString()}</div>
+        <div class="stat-card-label">Stock: ${p.stock}</div>
+        <button class="btn-sm primary" style="width:100%;margin-top:10px;" onclick="showToast('${p.name} added to cart!')">+ Add to Cart</button>
+      </div>`).join('')}
+  </div>`;
+}
+
+/* ── UTILS ── */
+function statusBadge(s){return s==='Confirmed'?'badge-success':s==='Pending'?'badge-warning':'badge-danger';}
+function gv(id){return document.getElementById(id)?.value?.trim()||'';}
+function filterTbody(input,tbodyId){
+  const q=input.value.toLowerCase();
+  document.querySelectorAll(`#${tbodyId} tr`).forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none');
+}
+function askConfirm(title,msg,cb){
+  document.getElementById('confirmTitle').textContent=title;
+  document.getElementById('confirmMsg').textContent=msg;
+  confirmCb=cb;
+  document.getElementById('confirmOverlay').classList.add('open');
+  document.getElementById('confirmOkBtn').onclick=()=>{cb&&cb();closeConfirm();};
+}
+function closeConfirm(){document.getElementById('confirmOverlay').classList.remove('open');confirmCb=null;}
+
+/* ── PUBLIC PRODUCTS ── */
+const PROD_IMG={
+  'Performance Tires':'tire.webp','Brake Components':'disk.webp',
+  'Engine Oils':'mot.webp','Spark Systems':'spark.webp'
+};
+const PROD_DESC={
+  Tires:'High-grip compound for all-weather traction.',Brakes:'OEM-grade pads and rotors.',
+  Fluids:'Full synthetic in all viscosities.',Ignition:'Iridium plugs for cleaner ignition.',Engine:'Quality engine components.'
+};
+function renderPublicProducts(){
+  const grid=document.getElementById('productsGrid');
+  if(!grid)return;
+  const prds=DB.getProducts().filter(p=>p.status==='Active');
+  grid.innerHTML=prds.map(p=>`
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="${PROD_IMG[p.name]||'mot.webp'}" alt="${p.name}">
+        ${p.badge?`<span class="product-badge">${p.badge}</span>`:''}
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">₱${p.price.toLocaleString()}</div>
+        <div class="product-desc">${PROD_DESC[p.category]||'Quality motorcycle part.'}</div>
+        <div class="product-actions">
+          <button class="btn-add-cart" onclick="addToCart('${p.name}',${p.price},this)">+ Add to Cart</button>
+          <button class="btn-wishlist">♡</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* ── CART ── */
+function toggleCart(){document.getElementById('cartDrawer').classList.toggle('open');document.getElementById('cartOverlay').classList.toggle('open');}
+function addToCart(name,price,btn){
+  const ex=cart.find(i=>i.name===name);
+  if(ex)ex.qty++;else cart.push({name,price,qty:1,emoji:DB.products.find(p=>p.name===name)?.emoji||'🔩'});
+  renderCart();showToast(name+' added to cart!');
+  if(btn){btn.textContent='✓ Added';setTimeout(()=>btn.textContent='+ Add to Cart',1500);}
+}
 function renderCart(){
-  const el = document.getElementById('cartItems');
-  const badge = document.getElementById('cartBadge');
-  const totalEl = document.getElementById('cartTotal');
-  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
-  const count = cart.reduce((s,i) => s + i.qty, 0);
-
-  badge.style.display = count ? 'flex' : 'none';
-  badge.textContent = count;
-  totalEl.textContent = '₱' + total.toLocaleString();
-
-  if(!cart.length){
-    el.innerHTML = '<div class="cart-empty"><span>🛒</span>Your cart is empty</div>';
-    return;
-  }
-  el.innerHTML = cart.map((item, idx) => `
+  const el=document.getElementById('cartItems'),badge=document.getElementById('cartBadge'),tot=document.getElementById('cartTotal');
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0),count=cart.reduce((s,i)=>s+i.qty,0);
+  badge.style.display=count?'flex':'none';badge.textContent=count;tot.textContent='₱'+total.toLocaleString();
+  if(!cart.length){el.innerHTML='<div class="cart-empty"><span>🛒</span>Your cart is empty</div>';return;}
+  el.innerHTML=cart.map((item,idx)=>`
     <div class="cart-item">
-      <div style="width:60px;height:60px;background:var(--surface2);border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;">🔩</div>
+      <div class="cart-item-thumb">${item.emoji}</div>
       <div class="cart-item-info">
         <div class="cart-item-name">${item.name}</div>
-        <div class="cart-item-price">₱${(item.price * item.qty).toLocaleString()}</div>
+        <div class="cart-item-price">₱${(item.price*item.qty).toLocaleString()}</div>
         <div class="cart-item-qty">
           <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
           <span class="qty-val">${item.qty}</span>
@@ -944,72 +1067,52 @@ function renderCart(){
         </div>
       </div>
       <button class="cart-remove" onclick="removeItem(${idx})">🗑</button>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
-
-function changeQty(idx, delta){
-  cart[idx].qty += delta;
-  if(cart[idx].qty <= 0) cart.splice(idx,1);
-  renderCart();
-}
-function removeItem(idx){
-  cart.splice(idx,1);
-  renderCart();
-}
+function changeQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<=0)cart.splice(idx,1);renderCart();}
+function removeItem(idx){cart.splice(idx,1);renderCart();}
 function checkout(){
-  if(!cart.length){ showToast('Your cart is empty!'); return; }
+  if(!cart.length){showToast('Cart is empty!');return;}
   showToast('Redirecting to checkout… (demo)');
-  setTimeout(() => { cart = []; renderCart(); toggleCart(); }, 1500);
+  setTimeout(()=>{cart=[];renderCart();toggleCart();},1500);
 }
 
-// ── BOOKING ──
+/* ── BOOKING ── */
 function submitBooking(){
-  const fname = document.getElementById('bFirstName').value.trim();
-  const lname = document.getElementById('bLastName').value.trim();
-  const service = document.getElementById('bService').value;
-  const date = document.getElementById('bDate').value;
-  const time = document.getElementById('bTime').value;
-
-  if(!fname || !lname){ showToast('Please enter your name'); return; }
-  if(!service){ showToast('Please select a service'); return; }
-  if(!date){ showToast('Please choose a date'); return; }
-  if(!time){ showToast('Please choose a time'); return; }
-
-  const formatted = new Date(date).toLocaleDateString('en-PH',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-  document.getElementById('bookingConfirmMsg').textContent =
-    `${fname} ${lname} — ${service} on ${formatted} at ${time}. We'll send you a reminder!`;
+  const fname=document.getElementById('bFirstName').value.trim();
+  const lname=document.getElementById('bLastName').value.trim();
+  const service=document.getElementById('bService').value;
+  const date=document.getElementById('bDate').value;
+  const time=document.getElementById('bTime').value;
+  const phone=document.getElementById('bPhone').value.trim();
+  if(!fname||!lname){showToast('Please enter your name');return;}
+  if(!service){showToast('Please select a service');return;}
+  if(!date){showToast('Please choose a date');return;}
+  if(!time){showToast('Please choose a time');return;}
+  DB.addBooking({name:`${fname} ${lname}`,service,date,time,status:'Pending',phone});
+  const fmt=new Date(date).toLocaleDateString('en-PH',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('bookingConfirmMsg').textContent=`${fname} ${lname} — ${service} on ${fmt} at ${time}.`;
   openModal('bookingModal');
-  ['bFirstName','bLastName','bPhone','bNotes'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('bService').selectedIndex = 0;
-  document.getElementById('bDate').value = '';
-  document.getElementById('bTime').selectedIndex = 0;
+  ['bFirstName','bLastName','bPhone','bNotes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('bService').selectedIndex=0;
+  document.getElementById('bDate').value='';
+  document.getElementById('bTime').selectedIndex=0;
 }
 
-// ── TOAST ──
+/* ── TOAST ── */
 function showToast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2800);
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
 }
 
-// ── SCROLL REVEAL ──
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      e.target.style.opacity = '1';
-      e.target.style.transform = 'translateY(0)';
-    }
-  });
-}, {threshold: 0.1});
-
-document.querySelectorAll('.service-card, .product-card, .booking-form, .booking-info').forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(24px)';
-  el.style.transition = 'opacity .5s ease, transform .5s ease';
-  observer.observe(el);
+/* ── SCROLL REVEAL ── */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}}),{threshold:.1});
+document.querySelectorAll('.service-card,.product-card,.booking-form,.booking-info').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(22px)';el.style.transition='opacity .5s ease,transform .5s ease';obs.observe(el);
 });
+
+/* ── INIT ── */
+renderPublicProducts();
 </script>
 </body>
 </html>
